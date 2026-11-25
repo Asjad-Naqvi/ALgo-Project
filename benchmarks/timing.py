@@ -29,9 +29,9 @@ def _measure(worker, solver, args):
         _, peak = tracemalloc.get_traced_memory()
         tracemalloc.stop()
         counts = {}
-        solver(*args, count=counts)
+        solver_result = solver(*args, count=counts)
         worker.send(dict(time_s=statistics.median(samples), time_iqr_s=q3 - q1,
-                         mem_bytes=peak, ops=sum(counts.values()), status="OK"))
+                         mem_bytes=peak, ops=sum(counts.values()), status="OK", witness=solver_result))
     except Exception:
         worker.send(dict(status="FAIL", note=traceback.format_exc().strip()))
     finally:
