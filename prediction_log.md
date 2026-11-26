@@ -43,3 +43,21 @@ Recorded 2026-11-29 at 11:31 PKT before starting the official timing run. The ro
 | Multiplication, 2,048 digits per operand | Karatsuba. Schoolbook divided by Karatsuba runtime will be 4× ± 2×. | The recursive routine replaces four half products with three, with overhead for additions and slicing. |
 
 Predeclared comparison ranges keep enumeration feasible. Exact and approximate tour costs will be reported with their respective quality guarantees. I expect WalkSAT to return a valid assignment for at least four of five scaling inputs under its fixed budget.
+
+### Observed G/H/I results
+
+All 131 [official G/H/I rows](results/results_saad_master.csv) completed and passed their output checks on November 29, 2026. The run used Python 3.12.3 on Linux 6.14 x86-64 with an Intel Core i7-8650U. It verified and loaded the release in 15.734 seconds before constructing inputs and timing solvers.
+
+| Experiment | Observed result | Prediction check |
+|---|---|---|
+| Matrix chain | DP was 8,021× faster. | Outside tolerance. The exhaustive generator evaluated 476,102 splits across recursive subtrees, while DP evaluated 286. |
+| Drum | Greedy was 1.90× faster and matched DP revenue at length 256 and the other measured lengths. | The speedup slightly missed tolerance and the expected revenue advantage did not occur. At length 256 one ratio candidate filled the drum, and preparing its exact ratio ordering still took time. The unit test with prices 1, 5, 8, 9 reproduces a revenue loss for greedy. |
+| Safety | DPLL was 6.70× faster than enumeration at 19 switches. WalkSAT found witnesses on all five scaling inputs. | Both targets held. Enumeration stopped after 257 assignments, so the ratio was near the lower end of the band. |
+| Rations | Enumeration was 2.81× faster at 19 items. | The winner reversed. The planted subtotal took only 909 subset trials, while DP examined 17,484 transitions. |
+| Exact tour | Held–Karp was 259× faster at 10 sites with the same cost. | Outside tolerance. Exhaustive search scored every complete tour and Held–Karp used 9,234 path extensions. |
+| Approximate tour | Nearest-neighbour was 3.44× faster. Adding 2-opt shortened the tour by 14.49%, from 13,970 to 11,946. | Both targets held. |
+| Sensor cover | Bounded search was 539× faster at 19 nodes. Both returned a cover of size seven. | Outside tolerance. The bounded solver entered eight search nodes while enumeration evaluated 63,504 candidate covers. |
+| Closest pair | Divide and conquer was 88.94× faster at 1,024 sites. | Outside tolerance. It evaluated 1,116 distances, compared with 523,776 exhaustive comparisons. |
+| Multiplication | Karatsuba was 5.66× faster at 2,048 digits per operand. | Within tolerance. It used 746,496 digit products compared with 4,194,304 schoolbook products. |
+
+[Fault injection evidence](results/fault_injection_saad.md) and the [combined team measurements](results/results.csv) accompany the raw run log.

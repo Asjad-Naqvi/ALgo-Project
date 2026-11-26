@@ -30,3 +30,16 @@ The runner verifies the pinned checksum manifest and all 20 release CSVs before 
 For large site or serial inputs, the consecutive pool starts at the first sampled Tier L case. Site offsets follow the brief and sites get sequential IDs. The checksum operands alternate eight-digit serials in crate ID order, then take equal-length prefixes. Working sizes and participant case IDs are recorded in every row. Safety walk restarts use seed 1, four attempts and up to ten flips per switch per attempt. An exhausted WalkSAT budget is recorded as DNF with its timing and reason. Exact chain, drum, tour, SAT, ration and cover comparison sizes stay within their practical range. The large chain series measures only the DP. For large approximate tours, the baseline is nearest-neighbour alone so the measurements isolate the cost and objective improvement of adding 2-opt.
 
 The runner records whole input verification and loading separately in its log, and input construction in each CSV note. Solver timings include their internal validation and data structure setup. The operation counts for different algorithms represent the units listed above and should be interpreted within each algorithm.
+
+## Consolidate the team results
+
+From the repository root:
+
+```bash
+git show 83aa7cd:results/results_sameer_master_benchmarks.csv > /tmp/lifeline-sameer-master.csv
+python3 -m benchmarks.consolidate_results --sameer /tmp/lifeline-sameer-master.csv
+```
+
+The combined file uses Ali's A/B/F development run from `results_ali_development.csv`, Sameer's C/D/E official prefix measurements from `83aa7cd` on `origin/sameer/phase2-c-d-e`, and this branch's official G/H/I master measurements. Row notes preserve contributor and measurement scope. Ali's official A/B/F timings were unavailable in the team history used for consolidation. Sameer's campaign CSV has a different schema and remains with the campaign evidence on his branch. The combined file is a raw measurement handoff for Day 6.
+
+The Day 5 checks passed all 117 repository tests. The master case `1-01` also passed a seven-day campaign smoke test in both modes, including HQ starts, no Day 7 load and agreement on route and cable costs.

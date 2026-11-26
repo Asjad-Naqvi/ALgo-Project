@@ -1,0 +1,132 @@
+module,experiment,algorithm,instance,size,size2,time_s,time_iqr_s,ops,mem_bytes,status,note
+G,chain_exact,matrix_chain,1-01,2,,4.282e-06,2.021e-06,1,496,OK,master_release_v1; seed=1; input_prep_s=0.00001550; checked_result=234900
+G,chain_exact,exhaustive_chain,1-01,2,,3.941e-06,1.4680000000000002e-06,1,1616,OK,master_release_v1; seed=1; input_prep_s=0.00001550; checked_result=234900
+G,chain_exact,matrix_chain,1-01,3,,5.442e-06,1.9189999999999998e-06,4,608,OK,master_release_v1; seed=1; input_prep_s=0.00002247; checked_result=429300
+G,chain_exact,exhaustive_chain,1-01,3,,8.484e-06,1.991e-06,4,2520,OK,master_release_v1; seed=1; input_prep_s=0.00002247; checked_result=429300
+G,chain_exact,matrix_chain,1-08,5,,1.2103e-05,2.259e-06,20,1352,OK,master_release_v1; seed=1; input_prep_s=0.00005135; checked_result=539112
+G,chain_exact,exhaustive_chain,1-08,5,,7.4477e-05,2.192000000000009e-06,55,4136,OK,master_release_v1; seed=1; input_prep_s=0.00005135; checked_result=539112
+G,chain_exact,matrix_chain,1-08,8,,2.9283e-05,4.104999999999999e-06,84,2888,OK,master_release_v1; seed=1; input_prep_s=0.00002670; checked_result=144972
+G,chain_exact,exhaustive_chain,1-08,8,,0.003155693,0.00030531700000000026,2639,6592,OK,master_release_v1; seed=1; input_prep_s=0.00002670; checked_result=144972
+G,chain_exact,matrix_chain,1-21,12,,8.4083e-05,1.7870999999999992e-05,286,5768,OK,master_release_v1; seed=1; input_prep_s=0.00005093; checked_result=464548
+G,chain_exact,exhaustive_chain,1-21,12,,0.674392449,0.011879364000000003,476102,9824,OK,master_release_v1; seed=1; input_prep_s=0.00005093; checked_result=464548
+G,chain_scaling,matrix_chain,1-08,8,,2.9087e-05,1.867000000000001e-06,84,2888,OK,master_release_v1; seed=1; input_prep_s=0.00001683; checked_result=144972
+G,chain_scaling,matrix_chain,1-21,16,,0.000170411,1.0619999999999976e-06,680,9512,OK,master_release_v1; seed=1; input_prep_s=0.00005743; checked_result=540148
+G,chain_scaling,matrix_chain,1-28,32,,0.001273001,6.226500000000015e-05,5456,35040,OK,master_release_v1; seed=1; input_prep_s=0.00004188; checked_result=193672
+G,chain_scaling,matrix_chain,1-41,64,,0.012135196,0.002399013,43680,135136,OK,master_release_v1; seed=1; input_prep_s=0.00005622; checked_result=400438
+G,chain_scaling,matrix_chain,1-41,128,,0.081935976,0.0036113530000000116,349504,534736,OK,master_release_v1; seed=1; input_prep_s=0.00005799; checked_result=728150
+G,drum_exact,drum_cut,1-01,3,,3.644e-06,1.3280000000000002e-06,6,416,OK,master_release_v1; seed=1; input_prep_s=0.00002759; checked_result=8
+G,drum_exact,exhaustive_drum,1-01,3,,8.632e-06,1.522e-06,7,720,OK,master_release_v1; seed=1; input_prep_s=0.00002759; checked_result=8
+G,drum_exact,greedy_drum,1-01,3,,1.0784e-05,2.761000000000001e-06,3,592,OK,master_release_v1; seed=1; input_prep_s=0.00002759; checked_result=8
+G,drum_exact,drum_cut,1-01,5,,4.706e-06,1.4310000000000004e-06,15,416,OK,master_release_v1; seed=1; input_prep_s=0.00003094; checked_result=33
+G,drum_exact,exhaustive_drum,1-01,5,,3.192e-05,1.6779999999999999e-06,31,928,OK,master_release_v1; seed=1; input_prep_s=0.00003094; checked_result=33
+G,drum_exact,greedy_drum,1-01,5,,3.7135e-05,3.3873000000000006e-05,1,768,OK,master_release_v1; seed=1; input_prep_s=0.00003094; checked_result=33
+G,drum_exact,drum_cut,1-08,7,,6.632e-06,1.4230000000000006e-06,28,416,OK,master_release_v1; seed=1; input_prep_s=0.00001858; checked_result=64
+G,drum_exact,exhaustive_drum,1-08,7,,0.000121359,3.539000000000008e-06,127,1136,OK,master_release_v1; seed=1; input_prep_s=0.00001858; checked_result=64
+G,drum_exact,greedy_drum,1-08,7,,2.5179e-05,2.9479999999999996e-06,7,944,OK,master_release_v1; seed=1; input_prep_s=0.00001858; checked_result=64
+G,drum_exact,drum_cut,1-08,11,,1.0855e-05,1.5449999999999996e-06,66,416,OK,master_release_v1; seed=1; input_prep_s=0.00003153; checked_result=106
+G,drum_exact,exhaustive_drum,1-08,11,,0.0019232,0.0005814860000000002,2047,1552,OK,master_release_v1; seed=1; input_prep_s=0.00003153; checked_result=106
+G,drum_exact,greedy_drum,1-08,11,,4.0785e-05,2.8599999999999963e-06,11,1296,OK,master_release_v1; seed=1; input_prep_s=0.00003153; checked_result=106
+G,drum_exact,drum_cut,1-21,16,,2.0253e-05,1.5279999999999996e-06,136,416,OK,master_release_v1; seed=1; input_prep_s=0.00007704; checked_result=108
+G,drum_exact,exhaustive_drum,1-21,16,,0.069021309,0.004617964000000002,65535,2128,OK,master_release_v1; seed=1; input_prep_s=0.00007704; checked_result=108
+G,drum_exact,greedy_drum,1-21,16,,5.6961e-05,3.288999999999995e-06,1,1600,OK,master_release_v1; seed=1; input_prep_s=0.00007704; checked_result=108
+G,drum_scaling,drum_cut,1-21,16,,1.9014e-05,1.8136999999999996e-05,136,416,OK,master_release_v1; seed=1; input_prep_s=0.00007065; checked_result=108
+G,drum_scaling,greedy_drum,1-21,16,,0.000163486,6.891300000000001e-05,1,1600,OK,master_release_v1; seed=1; input_prep_s=0.00007065; checked_result=108
+G,drum_scaling,drum_cut,1-21,32,,0.000144688,5.715000000000001e-05,528,688,OK,master_release_v1; seed=1; input_prep_s=0.00006263; checked_result=216
+G,drum_scaling,greedy_drum,1-21,32,,0.00014481,1.8737999999999996e-05,1,2976,OK,master_release_v1; seed=1; input_prep_s=0.00006263; checked_result=216
+G,drum_scaling,drum_cut,1-21,64,,0.000216887,5.108999999999995e-06,2080,2064,OK,master_release_v1; seed=1; input_prep_s=0.00016310; checked_result=432
+G,drum_scaling,greedy_drum,1-21,64,,0.000328129,4.131600000000001e-05,1,5728,OK,master_release_v1; seed=1; input_prep_s=0.00016310; checked_result=432
+G,drum_scaling,drum_cut,1-21,128,,0.000912691,0.00015138299999999994,8256,5592,OK,master_release_v1; seed=1; input_prep_s=0.00009176; checked_result=864
+G,drum_scaling,greedy_drum,1-21,128,,0.000832254,0.00019775700000000012,1,12224,OK,master_release_v1; seed=1; input_prep_s=0.00009176; checked_result=864
+G,drum_scaling,drum_cut,1-41,256,,0.003725255,0.00014575199999999986,32896,13592,OK,master_release_v1; seed=1; input_prep_s=0.00014251; checked_result=2304
+G,drum_scaling,greedy_drum,1-41,256,,0.001964269,0.0005056220000000003,1,24352,OK,master_release_v1; seed=1; input_prep_s=0.00014251; checked_result=2304
+H,safety_exact,dpll,1-08,4,1,1.2711e-05,3.506e-06,2,1792,OK,master_release_v1; seed=1; input_prep_s=0.00036280; checked_result=satisfied
+H,safety_exact,brute_safety,1-08,4,1,4.193e-06,2.063e-06,1,1160,OK,master_release_v1; seed=1; input_prep_s=0.00036280; checked_result=satisfied
+H,safety_exact,walksat,1-08,4,1,1.4965e-05,3.9610000000000015e-06,2,3720,OK,master_release_v1; seed=1; input_prep_s=0.00036280; checked_result=satisfied
+H,safety_exact,dpll,1-08,6,4,3.0581e-05,2.4949999999999956e-06,4,3488,OK,master_release_v1; seed=1; input_prep_s=0.00017269; checked_result=satisfied
+H,safety_exact,brute_safety,1-08,6,4,1.0243e-05,1.777e-06,1,1416,OK,master_release_v1; seed=1; input_prep_s=0.00017269; checked_result=satisfied
+H,safety_exact,walksat,1-08,6,4,2.1403e-05,2.9309999999999996e-06,2,3992,OK,master_release_v1; seed=1; input_prep_s=0.00017269; checked_result=satisfied
+H,safety_exact,dpll,1-01,9,23,0.000105875,1.2238e-05,7,8624,OK,master_release_v1; seed=1; input_prep_s=0.00008700; checked_result=satisfied
+H,safety_exact,brute_safety,1-01,9,23,6.2483e-05,8.101200000000002e-05,6,1280,OK,master_release_v1; seed=1; input_prep_s=0.00008700; checked_result=satisfied
+H,safety_exact,walksat,1-01,9,23,0.000181634,1.1746999999999994e-05,7,4472,OK,master_release_v1; seed=1; input_prep_s=0.00008700; checked_result=satisfied
+H,safety_exact,dpll,1-21,13,7,6.9231e-05,1.2500000000000006e-05,5,5544,OK,master_release_v1; seed=1; input_prep_s=0.00045366; checked_result=satisfied
+H,safety_exact,brute_safety,1-21,13,7,7.2406e-05,9.541000000000009e-06,5,1712,OK,master_release_v1; seed=1; input_prep_s=0.00045366; checked_result=satisfied
+H,safety_exact,walksat,1-21,13,7,2.4005e-05,4.274e-06,1,4232,OK,master_release_v1; seed=1; input_prep_s=0.00045366; checked_result=satisfied
+H,safety_exact,dpll,1-21,19,22,0.000181396,0.000121082,10,15424,OK,master_release_v1; seed=1; input_prep_s=0.00058354; checked_result=satisfied
+H,safety_exact,brute_safety,1-21,19,22,0.001216234,4.292599999999999e-05,257,1368,OK,master_release_v1; seed=1; input_prep_s=0.00058354; checked_result=satisfied
+H,safety_exact,walksat,1-21,19,22,4.6612e-05,2.9849999999999994e-06,1,3872,OK,master_release_v1; seed=1; input_prep_s=0.00058354; checked_result=satisfied
+H,safety_scaling,dpll,1-08,6,4,3.0357e-05,5.645000000000001e-06,4,3488,OK,master_release_v1; seed=1; input_prep_s=0.00015229; checked_result=satisfied
+H,safety_scaling,walksat,1-08,6,4,2.5724e-05,5.590999999999998e-06,2,3992,OK,master_release_v1; seed=1; input_prep_s=0.00015229; checked_result=satisfied
+H,safety_scaling,dpll,1-01,10,26,0.000121864,5.083000000000005e-06,7,8992,OK,master_release_v1; seed=1; input_prep_s=0.00008071; checked_result=satisfied
+H,safety_scaling,walksat,1-01,10,26,0.000305562,1.151800000000002e-05,10,4528,OK,master_release_v1; seed=1; input_prep_s=0.00008071; checked_result=satisfied
+H,safety_scaling,dpll,1-21,16,12,9.5364e-05,9.360000000000005e-06,7,9592,OK,master_release_v1; seed=1; input_prep_s=0.00035169; checked_result=satisfied
+H,safety_scaling,walksat,1-21,16,12,3.8347e-05,4.867999999999995e-06,1,4312,OK,master_release_v1; seed=1; input_prep_s=0.00035169; checked_result=satisfied
+H,safety_scaling,dpll,1-21,26,63,0.000659854,9.081999999999992e-06,19,54768,OK,master_release_v1; seed=1; input_prep_s=0.00043204; checked_result=satisfied
+H,safety_scaling,walksat,1-21,26,63,0.000318142,4.776999999999971e-06,3,4952,OK,master_release_v1; seed=1; input_prep_s=0.00043204; checked_result=satisfied
+H,safety_scaling,dpll,3-46,42,78,0.001152376,0.00013761799999999994,22,88760,OK,master_release_v1; seed=1; input_prep_s=0.00049634; checked_result=satisfied
+H,safety_scaling,walksat,3-46,42,78,0.001010877,1.2191999999999845e-05,9,5328,OK,master_release_v1; seed=1; input_prep_s=0.00049634; checked_result=satisfied
+H,rations,subset_sum,1-01,4,850,4.115e-06,2.3589999999999998e-06,1,7016,OK,master_release_v1; seed=1; input_prep_s=0.00003261; checked_result=850
+H,rations,brute_rations,1-01,4,850,2.857e-06,1.4640000000000003e-06,2,576,OK,master_release_v1; seed=1; input_prep_s=0.00003261; checked_result=850
+H,rations,subset_sum,1-01,6,1514,0.000248013,5.168000000000002e-06,4041,12424,OK,master_release_v1; seed=1; input_prep_s=0.00002087; checked_result=1514
+H,rations,brute_rations,1-01,6,1514,6.721e-06,1.2560000000000003e-06,11,584,OK,master_release_v1; seed=1; input_prep_s=0.00002087; checked_result=1514
+H,rations,subset_sum,1-01,9,1514,0.000245653,1.645100000000001e-05,4041,12424,OK,master_release_v1; seed=1; input_prep_s=0.00002794; checked_result=1514
+H,rations,brute_rations,1-01,9,1514,8.883e-06,1.4389999999999993e-06,14,584,OK,master_release_v1; seed=1; input_prep_s=0.00002794; checked_result=1514
+H,rations,subset_sum,1-08,13,795,0.000142976,6.968000000000019e-06,2393,6672,OK,master_release_v1; seed=1; input_prep_s=0.00003397; checked_result=795
+H,rations,brute_rations,1-08,13,795,0.000120624,1.3180000000000033e-06,259,624,OK,master_release_v1; seed=1; input_prep_s=0.00003397; checked_result=795
+H,rations,subset_sum,1-21,19,1709,0.001173749,9.781000000000004e-05,17484,14016,OK,master_release_v1; seed=1; input_prep_s=0.00004389; checked_result=1709
+H,rations,brute_rations,1-21,19,1709,0.000417268,3.844999999999988e-06,909,624,OK,master_release_v1; seed=1; input_prep_s=0.00004389; checked_result=1709
+H,tour_exact,held_karp,1-01,2,,8.3e-06,3.869e-06,2,1000,OK,master_release_v1; seed=1; input_prep_s=0.00004021; checked_result=1860
+H,tour_exact,brute_tour,1-01,2,,8.23e-06,8.066e-06,1,984,OK,master_release_v1; seed=1; input_prep_s=0.00004021; checked_result=1860
+H,tour_exact,held_karp,1-01,3,,1.4634e-05,1.286000000000001e-06,6,1592,OK,master_release_v1; seed=1; input_prep_s=0.00002726; checked_result=2432
+H,tour_exact,brute_tour,1-01,3,,9.613e-06,2.9300000000000007e-06,2,1204,OK,master_release_v1; seed=1; input_prep_s=0.00002726; checked_result=2432
+H,tour_exact,held_karp,1-01,5,,3.5307e-05,4.958999999999998e-06,56,5208,OK,master_release_v1; seed=1; input_prep_s=0.00002494; checked_result=2720
+H,tour_exact,brute_tour,1-01,5,,4.0666e-05,3.3019999999999965e-06,24,2000,OK,master_release_v1; seed=1; input_prep_s=0.00002494; checked_result=2720
+H,tour_exact,held_karp,1-01,7,,0.000153238,1.703800000000001e-05,492,19352,OK,master_release_v1; seed=1; input_prep_s=0.00003742; checked_result=3424
+H,tour_exact,brute_tour,1-01,7,,0.001289909,0.000357949,720,2928,OK,master_release_v1; seed=1; input_prep_s=0.00003742; checked_result=3424
+H,tour_exact,held_karp,1-21,10,,0.002782468,0.0003372280000000002,9234,225368,OK,master_release_v1; seed=1; input_prep_s=0.00002201; checked_result=3018
+H,tour_exact,brute_tour,1-21,10,,0.721189532,0.05579848700000001,362880,4824,OK,master_release_v1; seed=1; input_prep_s=0.00002201; checked_result=3018
+H,tour_heuristic,two_opt_tour,1-41,8,,4.2976e-05,5.258999999999998e-06,70,4128,OK,master_release_v1; seed=1; input_prep_s=0.00009696; checked_result=4256
+H,tour_heuristic,nearest_tour,1-41,8,,2.7869e-05,5.4660000000000015e-06,28,4128,OK,master_release_v1; seed=1; input_prep_s=0.00009696; checked_result=4404
+H,tour_heuristic,two_opt_tour,1-41,16,,0.000153434,8.076999999999997e-06,330,11136,OK,master_release_v1; seed=1; input_prep_s=0.00004949; checked_result=4870
+H,tour_heuristic,nearest_tour,1-41,16,,0.000154764,6.691300000000001e-05,120,11104,OK,master_release_v1; seed=1; input_prep_s=0.00004949; checked_result=5212
+H,tour_heuristic,two_opt_tour,1-41,32,,0.000637257,3.7007000000000034e-05,1891,40984,OK,master_release_v1; seed=1; input_prep_s=0.00008727; checked_result=5950
+H,tour_heuristic,nearest_tour,1-41,32,,0.000626306,0.000264211,496,40984,OK,master_release_v1; seed=1; input_prep_s=0.00008727; checked_result=6562
+H,tour_heuristic,two_opt_tour,1-41,64,,0.003498269,0.0012708819999999997,7875,153016,OK,master_release_v1; seed=1; input_prep_s=0.00010117; checked_result=8642
+H,tour_heuristic,nearest_tour,1-41,64,,0.00104409,3.299100000000001e-05,2016,153016,OK,master_release_v1; seed=1; input_prep_s=0.00010117; checked_result=9978
+H,tour_heuristic,two_opt_tour,1-41,128,,0.016391672,0.0005756869999999983,48133,614048,OK,master_release_v1; seed=1; input_prep_s=0.00019923; checked_result=11946
+H,tour_heuristic,nearest_tour,1-41,128,,0.004759642,0.00027844900000000006,8128,613408,OK,master_release_v1; seed=1; input_prep_s=0.00019923; checked_result=13970
+H,sensor_cover,vertex_cover,1-01,4,2,1.5795e-05,3.9669999999999995e-06,1,1696,OK,master_release_v1; seed=1; input_prep_s=0.00002373; checked_result=2
+H,sensor_cover,brute_cover,1-01,4,2,1.213e-05,1.670000000000001e-06,11,848,OK,master_release_v1; seed=1; input_prep_s=0.00002373; checked_result=2
+H,sensor_cover,vertex_cover,1-01,6,2,2.1225e-05,3.4000000000000013e-06,1,1840,OK,master_release_v1; seed=1; input_prep_s=0.00001972; checked_result=2
+H,sensor_cover,brute_cover,1-01,6,2,1.8621e-05,1.9090000000000015e-06,17,880,OK,master_release_v1; seed=1; input_prep_s=0.00001972; checked_result=2
+H,sensor_cover,vertex_cover,1-08,9,4,4.0912e-05,5.278999999999995e-06,2,2272,OK,master_release_v1; seed=1; input_prep_s=0.00004934; checked_result=4
+H,sensor_cover,brute_cover,1-08,9,4,0.0001256,6.339300000000001e-05,137,912,OK,master_release_v1; seed=1; input_prep_s=0.00004934; checked_result=4
+H,sensor_cover,vertex_cover,1-21,13,5,5.3429e-05,3.2939999999999993e-06,5,5248,OK,master_release_v1; seed=1; input_prep_s=0.00003432; checked_result=4
+H,sensor_cover,brute_cover,1-21,13,5,0.000458553,0.00011206500000000006,603,896,OK,master_release_v1; seed=1; input_prep_s=0.00003432; checked_result=4
+H,sensor_cover,vertex_cover,1-21,19,9,0.000117471,2.4529999999999984e-06,8,10328,OK,master_release_v1; seed=1; input_prep_s=0.00007056; checked_result=7
+H,sensor_cover,brute_cover,1-21,19,9,0.063311754,0.0012044699999999992,63504,2824,OK,master_release_v1; seed=1; input_prep_s=0.00007056; checked_result=7
+I,closest_pair,closest_pair,1-41,32,,0.00014095,6.065000000000004e-06,34,4896,OK,"master_release_v1; seed=1; input_prep_s=0.00006086; checked_result=SitePair(distance2=601, first=13, second=28)"
+I,closest_pair,brute_closest,1-41,32,,0.000454322,6.168999999999988e-06,496,3120,OK,"master_release_v1; seed=1; input_prep_s=0.00006086; checked_result=SitePair(distance2=601, first=13, second=28)"
+I,closest_pair,closest_pair,1-41,64,,0.000473751,0.00019276400000000005,73,8544,OK,"master_release_v1; seed=1; input_prep_s=0.00010042; checked_result=SitePair(distance2=601, first=13, second=28)"
+I,closest_pair,brute_closest,1-41,64,,0.002173432,4.027700000000002e-05,2016,3376,OK,"master_release_v1; seed=1; input_prep_s=0.00010042; checked_result=SitePair(distance2=601, first=13, second=28)"
+I,closest_pair,closest_pair,1-41,128,,0.000791257,6.411299999999997e-05,140,13440,OK,"master_release_v1; seed=1; input_prep_s=0.00012353; checked_result=SitePair(distance2=61, first=62, second=117)"
+I,closest_pair,brute_closest,1-41,128,,0.010554611,0.0016368129999999991,8128,11568,OK,"master_release_v1; seed=1; input_prep_s=0.00012353; checked_result=SitePair(distance2=61, first=62, second=117)"
+I,closest_pair,closest_pair,1-41+1-42,256,,0.001580618,0.0004219180000000001,291,27008,OK,"master_release_v1; seed=1; input_prep_s=0.00014350; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,closest_pair,brute_closest,1-41+1-42,256,,0.037633326,0.003155313,32640,12592,OK,"master_release_v1; seed=1; input_prep_s=0.00014350; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,closest_pair,closest_pair,1-41+1-42+1-43,512,,0.003540984,0.0003028290000000001,546,45984,OK,"master_release_v1; seed=1; input_prep_s=0.00053827; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,closest_pair,brute_closest,1-41+1-42+1-43,512,,0.144954114,0.006435003999999994,130816,45360,OK,"master_release_v1; seed=1; input_prep_s=0.00053827; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,closest_pair,closest_pair,1-41+1-42+1-43+1-44,1024,,0.007082119,0.0023514499999999997,1116,99616,OK,"master_release_v1; seed=1; input_prep_s=0.00079158; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,closest_pair,brute_closest,1-41+1-42+1-43+1-44,1024,,0.629871043,0.010005426999999956,523776,49456,OK,"master_release_v1; seed=1; input_prep_s=0.00079158; checked_result=SitePair(distance2=1, first=178, second=182)"
+I,multiplication,karatsuba,1-41,32,32,0.000102399,6.182000000000003e-06,1024,6609,OK,master_release_v1; seed=1; input_prep_s=0.00029605; checked_result=64
+I,multiplication,schoolbook,1-41,32,32,0.000101375,3.844999999999988e-06,1024,6137,OK,master_release_v1; seed=1; input_prep_s=0.00029605; checked_result=64
+I,multiplication,karatsuba,1-41,64,64,0.000315017,9.723000000000002e-06,3072,13585,OK,master_release_v1; seed=1; input_prep_s=0.00025699; checked_result=128
+I,multiplication,schoolbook,1-41,64,64,0.000692966,0.000310809,4096,13113,OK,master_release_v1; seed=1; input_prep_s=0.00025699; checked_result=128
+I,multiplication,karatsuba,1-41,128,128,0.001001013,0.00018482799999999995,9216,28256,OK,master_release_v1; seed=1; input_prep_s=0.00027235; checked_result=256
+I,multiplication,schoolbook,1-41,128,128,0.001581686,2.4205000000000016e-05,16384,27033,OK,master_release_v1; seed=1; input_prep_s=0.00027235; checked_result=256
+I,multiplication,karatsuba,1-41,256,256,0.003276148,0.00036344999999999997,27648,57824,OK,master_release_v1; seed=1; input_prep_s=0.00032687; checked_result=512
+I,multiplication,schoolbook,1-41,256,256,0.007015556,0.0018524659999999997,65536,54457,OK,master_release_v1; seed=1; input_prep_s=0.00032687; checked_result=512
+I,multiplication,karatsuba,1-41,512,512,0.011258484,0.0007935979999999995,82944,117116,OK,master_release_v1; seed=1; input_prep_s=0.00049695; checked_result=1024
+I,multiplication,schoolbook,1-41,512,512,0.031086701,0.002371003,262144,109721,OK,master_release_v1; seed=1; input_prep_s=0.00049695; checked_result=1024
+I,multiplication,karatsuba,1-41,1024,1024,0.035184141,0.0008917320000000062,248832,237276,OK,master_release_v1; seed=1; input_prep_s=0.00099548; checked_result=2048
+I,multiplication,schoolbook,1-41,1024,1024,0.12751035,0.005632415000000002,1048576,221689,OK,master_release_v1; seed=1; input_prep_s=0.00099548; checked_result=2048
+I,multiplication,karatsuba,1-41,2048,2048,0.112004032,0.005097748999999999,746496,477052,OK,master_release_v1; seed=1; input_prep_s=0.00091629; checked_result=4096
+I,multiplication,schoolbook,1-41,2048,2048,0.633857819,0.05571071599999999,4194304,441433,OK,master_release_v1; seed=1; input_prep_s=0.00091629; checked_result=4096
