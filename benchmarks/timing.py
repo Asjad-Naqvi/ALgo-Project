@@ -61,10 +61,10 @@ def measure(solver, args, timeout=300):
             process.close()
 
 
-def write_results(path, rows):
+def write_results(path, rows, *, fields=FIELDS):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
             writer.writerow(row)

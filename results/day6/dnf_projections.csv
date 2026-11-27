@@ -1,0 +1,5 @@
+module,experiment,algorithm,size,last_completed_size,last_completed_s,projected_s,model,note
+C,scheduling,exhaustive,32,16,0.152443417,9990.531776512,2^n candidates,contributor=Sameer; scope=master_release_v1; predefined exact cap n>18; not a timeout; official master prefix
+C,scheduling,exhaustive,64,16,0.152443417,42909007249767.82,2^n candidates,contributor=Sameer; scope=master_release_v1; predefined exact cap n>18; not a timeout; official master prefix
+C,scheduling,exhaustive,128,16,0.152443417,7.915314751934147e+32,2^n candidates,contributor=Sameer; scope=master_release_v1; predefined exact cap n>18; not a timeout; official master prefix
+C,scheduling,exhaustive,256,16,0.152443417,2.6934420387123725e+71,2^n candidates,contributor=Sameer; scope=master_release_v1; predefined exact cap n>18; not a timeout; official master prefix

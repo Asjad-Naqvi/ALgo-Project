@@ -35,7 +35,7 @@ The generated cases combine the following algorithmic problems:
 | A. Relief inventory | Select crates under a capacity limit | 0/1 knapsack dynamic programming, with greedy and exhaustive baselines |
 | B. Route planning | Find affordable and reachable routes through closures | Dijkstra with a binary heap, BFS, and Bellman–Ford comparison |
 | C. Rescue scheduling | Select compatible rescue windows | Earliest-finish greedy scheduling and weighted interval dynamic programming |
-| D. Emergency queue | Release the most urgent alarm at each tick | Priority queue ordered by priority and alarm ID |
+| D. Emergency queue | Release the most urgent alarm at each tick | Priority queue ordered by priority, arrival tick, and alarm ID |
 | E. Radio logs | Search, compare, and encode radio data | KMP, edit-distance dynamic programming, and Huffman coding |
 | F. Network planning | Connect reachable locations at minimum cable cost | Kruskal’s minimum spanning tree with union-find |
 | G. Chains and cuts | Optimize matrix multiplication and drum cuts | Bottom-up dynamic programming |
@@ -101,6 +101,21 @@ These recommendations use the [seed-1 development pilot](results/results_ali_dev
 | **F · Cable planning** | Kruskal on the open roads in the HQ component. | At 512 locations, Kruskal took 3.44 ms and peaked at roughly 130 KB, versus 4.09 ms and 202 KB for Prim. Prim was faster at 64 and 128 locations. Watch open-edge density, sorting time and heap growth before changing the default. Verify equal total cost on the same component. |
 
 The largest pilot risks, in order, are stale closures that send a truck onto an unavailable road, resource exhaustion that delays a load decision, and incorrect costs or IDs that produce plausible but invalid output. Protect against these by checking selected roads against the current closure set, measuring memory and runtime, and checking selected totals against the input rows.
+
+### Scheduling, radio and planning recommendations
+
+The [Day 6 draft](report_draft.pdf) and [growth fits](results/day6/growth_fits.csv) use the combined timing record. The [campaign results](results/day6/campaign.csv) cover five full master cases, starting each day at HQ.
+
+| Module | Default | Evidence and signal to monitor |
+| --- | --- | --- |
+| C | Earliest finish for window count. Weighted DP for total value. | Weighted DP took 0.7405 ms at 256 windows. Revisit the choice if the objective or overlap rule changes. Track the realized count and value. |
+| D | Binary heap for dispatch. | The heap was 6.26× faster at 1,024 alarms. A short pending list can favor scanning. Track queue depth and high-priority release latency. |
+| E | KMP for search. Full DP for edit scripts that fit memory, Hirschberg for larger reports. Use Huffman when message skew pays for its metadata. | KMP was 10.37× faster on the largest prefix. Hirschberg used 22,136 bytes versus 541,072 at length 256 per report. Track both report lengths, peak memory and full encoded size including the codebook. |
+| G | Exact matrix-chain and drum-cut DP. | Chain DP tested 286 splits versus 476,102 for exhaustive search at 12 matrices. Drum greedy matched these measured prices, while a unit counterexample showed a revenue loss. Track matrix count and drum length. |
+| H | DPLL for exact safety, subset DP for moderate targets, bounded sensor cover, and Held-Karp through 16 sites. Use nearest-neighbor plus 2-opt for larger tours. | Ration enumeration was faster on one planted target. The 128-site 2-opt tour was 14.49% shorter than nearest-neighbor. Track clause density, ration target, cover budget, and tour quality against solvable exact cases. |
+| I | Divide and conquer for closest sites. Karatsuba for long balanced operands. | The 1,024-site run took 1,116 distance checks versus 523,776 for all pairs. Karatsuba was 5.66× faster at 2,048 digits per operand. Track operand length and the multiplication crossover. |
+
+See [reporting setup](reporting/README.md) to rebuild the charts and draft.
 
 Run all commands from the project directory.
 
