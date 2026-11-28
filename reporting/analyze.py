@@ -15,7 +15,7 @@ from scipy.stats import t
 
 from benchmarks.timing import write_results
 
-ROOT = Path("results/day6")
+ROOT = Path("results/analysis")
 PANELS = (
     ("networks", 3, ("inventory", "Truck loading", "Crates"),
      ("routing", "Route planning", "Locations"), ("cable", "Cable layout", "Locations")),

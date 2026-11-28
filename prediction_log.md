@@ -71,3 +71,9 @@ Recorded November 29, 2026 before the first timing of the master-release A/B/F s
 | A, 256 crates | Ratio greedy | 12× ± 10× | The exact table grows with both crate count and capacity. |
 | B, 512 locations | Dijkstra | 1.5× ± 0.7× | Bellman-Ford may need several passes over reachable edges. Both solvers pay for the same graph setup. |
 | F, 512 locations | Kruskal | 1.2× ± 0.5× | Both process a sparse graph. Kruskal's sorted edge scan may cost less than the heap operations in Prim. |
+
+### Observed master A/B/F results
+
+All 30 rows completed and passed output checks. At the largest sizes, the measured slower-to-faster runtime ratios were 20.71× for inventory, 1.16× for routing, and 1.16× for cable layout. The three predictions held. Bellman–Ford attempted five times as many directed relaxations as Dijkstra at 512 locations. Graph preparation in both calls reduced the end-to-end timing gap. The exact and greedy loads differed by five value units in the 256-crate prefix. The complete campaign trap had a larger difference.
+
+The run used Python 3.12.3 on Linux 6.14 x86-64 with an Intel Core i7-8650U. Use [the recorded measurements](results/results_abf_master.csv) and [run log](results/benchmark_abf_master_run.log) for the underlying times and counts. Peak Python allocation and operation counts were collected in separate passes. A counts DP cells or examined crates. B counts actual directed relaxation attempts. F counts sorted edge visits or heap pops. Data checks and input construction are outside the timed region.

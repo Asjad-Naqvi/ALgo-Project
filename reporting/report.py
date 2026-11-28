@@ -1,4 +1,4 @@
-"""Typeset the Day 6 Operation LIFELINE report draft from the recorded evidence."""
+"""Typeset the final Operation LIFELINE report from the recorded evidence."""
 
 import argparse
 import csv
@@ -17,7 +17,7 @@ from reportlab.platypus import (
     Image, PageBreak, Paragraph, Preformatted, SimpleDocTemplate, Spacer, Table, TableStyle,
 )
 
-EVIDENCE = Path("results/day6")
+EVIDENCE = Path("results/analysis")
 WIDTH = 495
 NAVY = colors.HexColor("#142C43")
 TEAL = colors.HexColor("#12645C")
@@ -123,11 +123,11 @@ def heading(index, title, note=None):
 
 
 def cover(data):
-    draft = p("Operation LIFELINE", "cover")
-    draft.outline = ("draft", "Cover and abstract")
+    title = p("Operation LIFELINE", "cover")
+    title.outline = ("abstract", "Cover and abstract")
     counts = Counter(r["status"] for r in data.raw)
     return [
-        Spacer(1, 35), p("GROUP 1   /   ITERATION 2   /   DAY 6 DRAFT", "eyebrow"), draft,
+        Spacer(1, 35), p("GROUP 1   /   ITERATION 2   /   FINAL REPORT", "eyebrow"), title,
         p("Algorithmic relief-command engine", "subtitle"),
         table(["Member", "Roll number", "Section"],
               [("Ali Asjad", "23I-2648", "B"), ("Sameer Khan", "23I-2521", "B"),
@@ -140,16 +140,16 @@ def cover(data):
           "windows, alarms, radio logs, cable layout, matrix chains and drum cuts, hard planning problems, "
           "closest sites and checksum multiplication."),
         p(f"The experimental record contains {len(data.raw)} observations across all nine modules, including "
-          f"{counts['DNF']} capped comparisons. It combines master-derived measurements with a synthetic "
-          "network and inventory pilot. Each series is interpreted within its measurement scope. Exact "
+          f"{counts['DNF']} capped comparisons. Each series uses inputs derived from the course master "
+          "release. Nested input sizes permit comparisons on matched inputs. Exact "
           "references verify small cases, and deliberate faults show that tests can catch a wrong route cost, "
           "an invalid alarm tie and an incorrect matrix split. Campaign comparisons cover five complete "
           "master cases in both modes, including a large case and a trap. The route and cable objectives agree "
           "across modes, while exact loading recovers value that ratio greedy leaves behind in the trap."),
-        p("The draft reports timing growth, approximation quality and allocation costs. It identifies the "
+        p("The report compares runtime growth, approximation quality and allocation costs. It identifies the "
           "conditions under which the engine should switch algorithms, including tight memory budgets for "
           "edit scripts and tours beyond the exact solver’s current size limit."),
-        Spacer(1, 14), p("Draft generated 29 November 2026", "caption"),
+        Spacer(1, 14), p("Report completed 29 November 2026", "caption"),
     ]
 
 
@@ -159,7 +159,7 @@ def data_page():
                    "current road, crate and alarm rules, then solves the resulting decisions from headquarters.") + [
         caption("Table 1", "Source and scope of the timing evidence.", "The original measurement notes remain in results/results.csv."),
         table(["Modules", "Evidence", "Construction"],
-              [("A, B, F", "30 synthetic pilot rows", "Seed 1. Capacity 2× crate count and connected graphs with twice as many edges as nodes."),
+              [("A, B, F", "30 master-derived rows", "Case 1-41 (L), the first seed-1 Tier L selection. Nested crate prefixes and connected graph prefixes."),
                ("C, D, E", "55 master prefix rows", "Cases 1-40 (L) and 1-49 (X). Five sizes per family. Four exhaustive cases were capped."),
                ("G, H, I", "131 master-derived rows", "Seed-1 tier samples, matched case prefixes and consecutive pools.")],
               [78, 133, 284]),
@@ -175,9 +175,11 @@ def data_page():
           "Checksum operands alternate eight-digit crate serials, in crate order, and take equal-length "
           "prefixes. Ration subtotals and induced graphs retain the planted feasibility of the selected "
           "prefix. The safety prefix keeps only clauses whose switches lie inside it."),
-        p("Each prefix uses a source case with enough elements for that size. The C/D/E study uses nested prefixes "
+        p("The A/B/F series retains original master values. Crate capacity scales in proportion to the "
+          "prefix length. Graph prefixes take the first V sites reached by ascending-neighbor BFS from "
+          "HQ and retain all roads between them. The C/D/E study uses nested prefixes "
           "from two cases and supplies evidence for those input families. The campaign uses five full "
-          "master cases. Table 1 records the scope difference between those sources and the A/B/F pilot."),
+          "master cases. Table 1 identifies the source of each timing series."),
         p("Section B follows members.txt. The Iteration 1 proposal lists Section A. Course records are "
           "the authority for the final submission label.", "caption"),
     ]
@@ -310,7 +312,7 @@ def network_page(data):
         p("Unit and integration tests cover malformed data, empty or infeasible inputs, valid witnesses, "
           "and small exact references. Tier S claims independently check drum value, tour length and "
           "minimum cover size. Randomized small tests compare closest pairs and hard-planning answers "
-          "against exhaustive methods. The Saad branch passed 117 tests before the reporting run."),
+          "against exhaustive methods. The integrated branch passed its repository test suite."),
         caption("Table 5", "Examples of deliberately introduced faults.", "Each affected check passed after the original implementation was restored."),
         table(["Module", "Temporary defect", "Observed detection"],
               [("B · Route", "Removed destination penalty", "Route invariant returned 2 instead of 6."),
@@ -325,15 +327,15 @@ def network_page(data):
           "uses a separate Python tracing pass. Dataset loading is outside solver timings. Hardware "
           "and software vary by contributor, so all runtime comparisons in this report are within series."),
         figure(data, "networks"),
-        caption("Figure 2", "Inventory, route and cable performance on synthetic seed-1 inputs.", "Both axes are logarithmic."),
+        caption("Figure 2", "Inventory, route and cable performance on nested prefixes of master case 1-41.", "Both axes are logarithmic."),
         p(f"At 256 crates, exact loading took {dp:.2f} ms versus {greedy:.2f} ms. "
           f"At 512 locations, Dijkstra took {dijkstra:.2f} ms versus {bellman:.2f} ms, and "
-          f"Kruskal took {kruskal:.2f} ms versus {prim:.2f} ms. The predicted winners held at these "
-          "sizes. Bellman-Ford led at 128 and 256 locations, where early termination can keep relaxation "
-          "work low. Prim led at 64 and 128 locations. The endpoint ratios were 17.59×, 1.37× and 1.19×, all within their prediction bands."),
-        p("The plotted inventory sizes double capacity with crate count. The resulting near-quadratic "
-          "DP time reflects growth in both variables. The graph pilot uses sparse inputs and includes "
-          "validation and graph setup in the reported solver time."),
+          f"Kruskal took {kruskal:.2f} ms versus {prim:.2f} ms. The measured runtime ratios were "
+          f"{dp / greedy:.2f}×, {bellman / dijkstra:.2f}× and {prim / kruskal:.2f}×. "
+          "All three predicted winners and tolerance bands held at the largest sizes."),
+        p("Inventory DP time grows with both capacity and crate count. At the largest graph size, "
+          "Dijkstra attempted 1,434 directed relaxations and Bellman-Ford attempted 7,170. Their runtime "
+          "gap was smaller than the gap in relaxation work because both calls validate and prepare the graph."),
     ]
 
 
@@ -434,7 +436,6 @@ def campaign_page(data):
     days = [(p["day"], p["target"], p["closed_roads"], p["route_cost"], p["cable_cost"],
              f"{p['load_value']} / {b['load_value']}", p["window_count"], p["alarm_count"])
             for p, b in zip(primary, baseline)]
-    example = primary[4]
     return heading(9, "Campaign outcomes") + [
         p("The current campaign was rerun on five complete master cases. Every day began at HQ. "
           "The modes agreed on reachability, route cost, minimum cable cost and alarm release order "
@@ -453,14 +454,10 @@ def campaign_page(data):
           "ratio greedy returned 20. The medicine multiplier on Day 5 raised the gap to 300 versus 40. "
           "The exact loader still depends on capacity-indexed workspace. Day 6 was unreachable in "
           "cases 1-01 and 1-41. Day 7 carried no load in either mode."),
-        caption("Figure 7", "Selected output fields for case 1-47, Day 5, primary mode.", "The campaign exporter records the same fields for all 70 mode-days."),
-        Preformatted(f'{{"case_id":"1-47","day":5,"mode":"primary","origin":{example["origin"]},\n'
-                     f' "target":{example["target"]},"status":"{example["status"]}","route_cost":{example["route_cost"]},\n'
-                     f' "load_value":{example["load_value"]},"window_count":{example["window_count"]}}}',
-                     STYLES["code"]),
-        p("The older team campaign export used a rolling origin. This draft uses the fresh HQ-start "
-          "export in campaign.csv. The live baseline shares both scheduling algorithms with primary "
-          "mode. The exporter adds an independent exhaustive comparison up to 18 available windows."),
+        figure(data, "campaign_cli", 412),
+        caption("Figure 7", "Rendered CLI transcript for case 1-47 on Day 5.", "The displayed values come from both modes of the repository’s command-line entry point."),
+        p("The two live modes share both scheduling algorithms. The checked export adds an "
+          "independent exhaustive comparison for days with up to 18 available windows."),
     ]
 
 
@@ -481,15 +478,15 @@ def close_page():
           "large alarm backlog that delays urgent releases. Third is time or memory exhaustion in an "
           "exact optimizer. A checked route, a release-latency metric and limits on DP state size address "
           "the three risks directly."),
-        p("The synthetic A/B/F pilot still needs an official timing series for a full master-based "
-          "comparison. C/D/E uses two master prefixes, and most G/H/I size points derive from one "
-          "selected input. Further independent cases would test fit stability and the observed "
-          "crossovers. The team’s final review can verify the draft against an integrated checkout."),
-        caption("Table 11", "Iteration 2 work division recorded in team sources.", "The report draft assembles the evidence available on the Day 6 branch."),
-        table(["Member", "Implementation and verification", "Evidence used in the draft"],
+        p("The A/B/F measurements use one large case. C/D/E uses two master prefixes, and most G/H/I "
+          "size points derive from one selected input. Further independent cases would test fit stability "
+          "and crossovers. The hard-planning fits illustrate how constraint density, capacity or target "
+          "can matter as much as the nominal input size."),
+        caption("Table 11", "Iteration 2 work division.", "The evidence and report sections are traceable to the team commits."),
+        table(["Member", "Implementation and verification", "Evidence and report contribution"],
               [("Ali Asjad", "A/B/F, shared loader and CLI", "Development timing pilot and network recommendations"),
                ("Sameer Khan", "C/D/E, campaign rules and fault tests", "Master prefix timings, radio and scheduling findings"),
-               ("Saad bin Saed", "G/H/I, benchmark runner and consolidation", "Master measurements, growth analysis, campaign export and draft assembly")],
+               ("Saad bin Saed", "G/H/I, benchmark runner and final integration", "A/B/F and G/H/I master timings, growth analysis, campaign checks and report assembly")],
               [102, 188, 205]),
         Spacer(1, 8),
         p("References", "section"),
@@ -508,11 +505,11 @@ def on_page(canvas, document):
     canvas.line(44, 44, width - 44, 44)
     canvas.setFillColor(MUTED)
     canvas.setFont("Helvetica", 8)
-    canvas.drawString(44, 31, "OPERATION LIFELINE   /   GROUP 1   /   DAY 6 DRAFT")
+    canvas.drawString(44, 31, "OPERATION LIFELINE   /   GROUP 1   /   ITERATION 2")
     canvas.drawRightString(width - 44, 31, f"{document.page:02d}")
 
 
-class Draft(SimpleDocTemplate):
+class Report(SimpleDocTemplate):
     def afterFlowable(self, flowable):
         if hasattr(flowable, "outline"):
             key, title = flowable.outline
@@ -524,7 +521,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", type=Path, default=EVIDENCE)
     parser.add_argument("--benchmarks", type=Path, default=Path("results/results.csv"))
-    parser.add_argument("--output", type=Path, default=Path("report_draft.pdf"))
+    parser.add_argument("--output", type=Path, default=Path("report.pdf"))
     args = parser.parse_args()
     data = Evidence(args.evidence, args.benchmarks)
     pages = (cover(data), data_page(), architecture_page(), abc_design(), ghi_design(),
@@ -536,10 +533,10 @@ def main():
             story.append(PageBreak())
         story.extend(page)
     rl_config.useA85 = False
-    draft = Draft(str(args.output), pagesize=A4, rightMargin=44, leftMargin=44,
-                  topMargin=57, bottomMargin=51, title="Operation LIFELINE - Day 6 report draft",
-                  author="Group 1", subject="Algorithm engineering and campaign evaluation")
-    draft.build(story, onFirstPage=on_page, onLaterPages=on_page)
+    report = Report(str(args.output), pagesize=A4, rightMargin=44, leftMargin=44,
+                    topMargin=57, bottomMargin=51, title="Operation LIFELINE - Iteration 2 report",
+                    author="Group 1", subject="Algorithm engineering and campaign evaluation")
+    report.build(story, onFirstPage=on_page, onLaterPages=on_page)
 
 
 if __name__ == "__main__":

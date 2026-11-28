@@ -92,19 +92,19 @@ The CLI prints one JSON entry per day for each requested mode. The [master data 
 
 ### Inventory, routing and cable recommendations
 
-These recommendations use the [seed-1 development pilot](results/results_ali_development.csv), with five sizes per module. Release v1 verified the campaign integration. The timing results below come from synthetic inputs.
+These recommendations use the [master-release timings](results/results_abf_master.csv) on five matched sizes per module. The [synthetic development pilot](results/results_ali_development.csv) remains available for comparison.
 
 | Module | Recommended algorithm | Evidence and when to reconsider |
 | --- | --- | --- |
-| **A · Inventory** | Exact capacity-indexed knapsack while its time and memory fit the dispatch budget. | At 256 crates and capacity 512, exact took 18.53 ms and peaked at roughly 195 KB of traced allocation. Greedy took 1.05 ms, but selected value 115 versus 200 on development trap 47. Watch crate count × capacity, peak allocation and dispatch latency. For oversized loads, evaluate a faster fallback and track its value gap on cases where the exact answer is available. |
-| **B · Routing** | Dijkstra for minimum cost and BFS for fewest roads and reachability. | At 512 locations, Dijkstra took 3.37 ms versus 4.63 ms for Bellman–Ford. Bellman–Ford was faster at 128 and 256 locations in the pilot, so the measured crossover depends on road order, graph shape and how quickly relaxations converge. Reject negative travel costs and monitor relaxation passes and latency on operational graphs. |
-| **F · Cable planning** | Kruskal on the open roads in the HQ component. | At 512 locations, Kruskal took 3.44 ms and peaked at roughly 130 KB, versus 4.09 ms and 202 KB for Prim. Prim was faster at 64 and 128 locations. Watch open-edge density, sorting time and heap growth before changing the default. Verify equal total cost on the same component. |
+| **A · Inventory** | Exact capacity-indexed knapsack while its time and memory fit the dispatch budget. | At 256 crates and capacity 412, exact took 12.53 ms with 165,672 bytes peak Python allocation. Greedy took 0.61 ms. On master trap 1-47, the Day 5 medicine bonus made the exact load worth 300 versus 40 for greedy. Track crate count × capacity, peak allocation, and dispatch latency. |
+| **B · Routing** | Dijkstra for minimum cost and BFS for fewest roads and reachability. | At 512 locations and 717 roads, Dijkstra took 2.12 ms versus 2.47 ms for Bellman–Ford. Dijkstra attempted 1,434 directed relaxations versus 7,170 for Bellman–Ford. Check for negative travel costs and track graph preparation, relaxation passes, and latency on operational graphs. |
+| **F · Cable planning** | Kruskal on the open roads in the HQ component. | At 512 locations, Kruskal took 1.13 ms and peaked at 119,584 bytes, versus 1.31 ms and 184,480 bytes for Prim. Track open-edge density, sorting time, and heap size. Verify equal total cost on the same component. |
 
-The largest pilot risks, in order, are stale closures that send a truck onto an unavailable road, resource exhaustion that delays a load decision, and incorrect costs or IDs that produce plausible but invalid output. Protect against these by checking selected roads against the current closure set, measuring memory and runtime, and checking selected totals against the input rows.
+The highest-priority operational risks, in order, are stale closures that send a truck onto an unavailable road, resource exhaustion that delays a load decision, and incorrect costs or IDs that produce plausible but invalid output. Protect against these by checking selected roads against the current closure set, measuring memory and runtime, and checking selected totals against the input rows.
 
 ### Scheduling, radio and planning recommendations
 
-The [Day 6 draft](report_draft.pdf) and [growth fits](results/day6/growth_fits.csv) use the combined timing record. The [campaign results](results/day6/campaign.csv) cover five full master cases, starting each day at HQ.
+The [final report](report.pdf) and [growth fits](results/analysis/growth_fits.csv) use the combined timing record. The [campaign results](results/analysis/campaign.csv) cover five full master cases, starting each day at HQ.
 
 | Module | Default | Evidence and signal to monitor |
 | --- | --- | --- |
@@ -115,7 +115,7 @@ The [Day 6 draft](report_draft.pdf) and [growth fits](results/day6/growth_fits.c
 | H | DPLL for exact safety, subset DP for moderate targets, bounded sensor cover, and Held-Karp through 16 sites. Use nearest-neighbor plus 2-opt for larger tours. | Ration enumeration was faster on one planted target. The 128-site 2-opt tour was 14.49% shorter than nearest-neighbor. Track clause density, ration target, cover budget, and tour quality against solvable exact cases. |
 | I | Divide and conquer for closest sites. Karatsuba for long balanced operands. | The 1,024-site run took 1,116 distance checks versus 523,776 for all pairs. Karatsuba was 5.66× faster at 2,048 digits per operand. Track operand length and the multiplication crossover. |
 
-See [reporting setup](reporting/README.md) to rebuild the charts and draft.
+See [reporting setup](reporting/README.md) to rebuild the charts and report, and [submission checks](SUBMISSION.md) for the handoff.
 
 Run all commands from the project directory.
 

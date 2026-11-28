@@ -31,15 +31,14 @@ For large site or serial inputs, the consecutive pool starts at the first sample
 
 The runner records whole input verification and loading separately in its log, and input construction in each CSV note. Solver timings include their internal validation and data structure setup. The operation counts for different algorithms represent the units listed above and should be interpreted within each algorithm.
 
-## Consolidate the team results
+## Consolidate the final team results
 
-From the repository root:
+From the integrated branch, run the following to regenerate the final timing CSV from frozen measurement files.
 
 ```bash
-git show 83aa7cd:results/results_sameer_master_benchmarks.csv > /tmp/lifeline-sameer-master.csv
-python3 -m benchmarks.consolidate_results --sameer /tmp/lifeline-sameer-master.csv
+python3 -m benchmarks.consolidate_results
 ```
 
-The combined file uses Ali's A/B/F development run from `results_ali_development.csv`, Sameer's C/D/E official prefix measurements from `83aa7cd` on `origin/sameer/phase2-c-d-e`, and this branch's official G/H/I master measurements. Row notes preserve contributor and measurement scope. Ali's official A/B/F timings were unavailable in the team history used for consolidation. Sameer's campaign CSV has a different schema and remains with the campaign evidence on his branch. The combined file is a raw measurement handoff for Day 6.
+The combined CSV uses the A/B/F master rerun, Sameer's official C/D/E prefix measurements from `83aa7cd`, and the G/H/I master results. Row notes record the release, source cases, input construction and measurement contributor. Ali's synthetic measurements remain in `results/results_ali_development.csv` as development evidence. The current HQ-start campaign evidence is in `results/analysis/campaign.csv`.
 
-The Day 5 checks passed all 117 repository tests. The master case `1-01` also passed a seven-day campaign smoke test in both modes, including HQ starts, no Day 7 load and agreement on route and cable costs.
+The Day 5 checks passed all 117 tests then present, plus a complete master case `1-01` campaign run in both modes.

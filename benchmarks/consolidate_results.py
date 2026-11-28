@@ -29,13 +29,14 @@ def combined_rows(sources):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--ali", type=Path, default=Path("results/results_ali_development.csv"))
-    parser.add_argument("--sameer", type=Path, required=True, help="Sameer's official benchmark CSV")
+    parser.add_argument("--abf", type=Path, default=Path("results/results_abf_master.csv"))
+    parser.add_argument("--sameer", type=Path,
+                        default=Path("results/results_sameer_master_benchmarks.csv"))
     parser.add_argument("--saad", type=Path, default=Path("results/results_saad_master.csv"))
     parser.add_argument("--output", type=Path, default=Path("results/results.csv"))
     args = parser.parse_args()
     sources = (
-        ("Ali", "development_synthetic", args.ali),
+        ("Saad", "master_release_v1", args.abf),
         ("Sameer", "master_release_v1", args.sameer),
         ("Saad", "master_release_v1", args.saad),
     )

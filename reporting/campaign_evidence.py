@@ -140,7 +140,7 @@ def campaign_rows(cases):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("master", type=Path)
-    parser.add_argument("--output", type=Path, default=Path("results/day6/campaign.csv"))
+    parser.add_argument("--output", type=Path, default=Path("results/analysis/campaign.csv"))
     args = parser.parse_args()
     cases = load_master(args.master, case_ids=CASE_IDS)
     write_results(args.output, campaign_rows(cases), fields=FIELDS)
