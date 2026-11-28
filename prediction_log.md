@@ -61,3 +61,13 @@ All 131 [official G/H/I rows](results/results_saad_master.csv) completed and pas
 | Multiplication | Karatsuba was 5.66× faster at 2,048 digits per operand. | Within tolerance. It used 746,496 digit products compared with 4,194,304 schoolbook products. |
 
 [Fault injection evidence](results/fault_injection_saad.md) and the [combined team measurements](results/results.csv) accompany the raw run log.
+
+## A, B and F master-release round
+
+Recorded November 29, 2026 before the first timing of the master-release A/B/F series. This round uses the first seed-1 sampled Tier L case, `1-41`. The crate prefixes scale capacity with crate count. The graph prefixes retain the induced subgraph of the first V vertices visited by ascending-neighbor BFS from HQ. Competing solvers receive the same inputs.
+
+| Matched comparison | Predicted faster solver | Predicted median runtime ratio, slower/faster | Reason |
+|---|---|---|---|
+| A, 256 crates | Ratio greedy | 12× ± 10× | The exact table grows with both crate count and capacity. |
+| B, 512 locations | Dijkstra | 1.5× ± 0.7× | Bellman-Ford may need several passes over reachable edges. Both solvers pay for the same graph setup. |
+| F, 512 locations | Kruskal | 1.2× ± 0.5× | Both process a sparse graph. Kruskal's sorted edge scan may cost less than the heap operations in Prim. |

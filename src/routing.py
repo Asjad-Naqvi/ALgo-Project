@@ -70,13 +70,15 @@ def _bfs(graph, source):
     return parents
 
 
-def _dijkstra(graph, source):
+def _dijkstra(graph, source, count=None):
     distances = {source: 0}
     queue = [(0, source)]
     while queue:
         distance, u = heappop(queue)
         if distance != distances[u]:
             continue
+        if count is not None:
+            count["directed_relaxations"] += len(graph[u])
         for v, cost in graph[u]:
             candidate = distance + cost
             if v not in distances or candidate < distances[v]:
@@ -85,13 +87,15 @@ def _dijkstra(graph, source):
     return distances
 
 
-def _bellman_ford(graph, source):
+def _bellman_ford(graph, source, count=None):
     distances = {source: 0}
     for _ in range(len(graph) - 1):
         changed = False
         for u, neighbors in graph.items():
             if u not in distances:
                 continue
+            if count is not None:
+                count["directed_relaxations"] += len(neighbors)
             for v, cost in neighbors:
                 candidate = distances[u] + cost
                 if v not in distances or candidate < distances[v]:
@@ -110,7 +114,7 @@ def _path(parents, target):
     return tuple(reversed(path))
 
 
-def plan_routes(locations, roads, source, target, blocked_road_ids=(), *, baseline=False):
+def plan_routes(locations, roads, source, target, blocked_road_ids=(), *, baseline=False, count=None):
     """Return cheapest and fewest-roads paths as tuples of location IDs.
 
     Pass the full road table and the closed road IDs. An unreachable target
@@ -119,11 +123,13 @@ def plan_routes(locations, roads, source, target, blocked_road_ids=(), *, baseli
     graph = _open_graph(locations, roads, source, target, blocked_road_ids)
     hops = _bfs(graph, source)
     reachable = frozenset(hops)
+    if count is not None:
+        count["directed_relaxations"] = 0
     if target not in reachable:
         return Routes(None, None, reachable, None)
 
     shortest = _bellman_ford if baseline else _dijkstra
-    distances = shortest(graph, source)
+    distances = shortest(graph, source, count)
     # Choose the lowest-ID predecessor among equally cheap steps.
     parents = {source: None}
     for u in reachable:
