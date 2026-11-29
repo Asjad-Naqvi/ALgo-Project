@@ -1,0 +1,54 @@
+{
+  "release": "master_release_v1",
+  "archive_sha256": "5d514fd980f7c573c8d692b22196b209d8b4d3c685b59fe4f451ccd69aa85078",
+  "manifest_sha256": "83eb3c951f7d5f7bbd715ae14047c7865f793a1a695ae58dc1b64105ebc786bc",
+  "sampling": "seed=1; tier_index=1+7k (zero-based); first five selected per tier",
+  "selected_by_tier": {
+    "S": [
+      "1-01",
+      "1-08",
+      "1-15",
+      "2-02",
+      "2-09"
+    ],
+    "M": [
+      "1-21",
+      "1-28",
+      "1-35",
+      "2-22",
+      "2-29"
+    ],
+    "L": [
+      "1-41",
+      "2-42",
+      "3-43",
+      "4-44",
+      "6-45"
+    ],
+    "X": [
+      "1-47",
+      "3-46",
+      "4-49",
+      "7-48",
+      "9-47"
+    ]
+  },
+  "selection_count": 20,
+  "pooling": "round-robin over original case rows/characters; no synthetic source values",
+  "transforms": "windows: unique reindexed window_id; alarms: tick-sort and unique reindexed alarm_id; texts and report pairs: character-interleaved; patterns: native sampled-case values",
+  "pattern_source_by_length": {
+    "4": "1-01",
+    "8": "1-21",
+    "12": "1-41",
+    "20": "1-47",
+    "40": "3-46"
+  },
+  "pool_lengths": {
+    "windows": 19291,
+    "incidents": 34640,
+    "radio_text": 605042,
+    "report_a": 5685,
+    "report_b": 5681
+  },
+  "methodology_note": "These are pooled prefixes made from 20 sampled cases, not whole-case measurements and not a sample of all 518 manifest cases."
+}
