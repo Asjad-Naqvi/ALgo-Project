@@ -221,7 +221,6 @@ def run_campaign(case, mode="primary"):
 
     baseline = mode == "baseline"
 
-    current_location = 0
     results = []
 
     for day in range(1, 8):
@@ -233,7 +232,7 @@ def run_campaign(case, mode="primary"):
         inputs = prepare_day(
             case,
             day,
-            origin=current_location,
+            origin=0,
         )
 
         # -----------------------------------------
@@ -243,7 +242,7 @@ def run_campaign(case, mode="primary"):
         route = plan_routes(
             inputs["locations"],
             inputs["roads"],
-            current_location,
+            0,
             inputs["target"],
             inputs["closed_road_nos"],
             baseline=baseline,
@@ -329,8 +328,6 @@ def run_campaign(case, mode="primary"):
         # If the target cannot be reached,
         # the truck remains at its current location.
 
-        if reachable:
-            current_location = inputs["target"]
 
         # -----------------------------------------
         # STEP 7: Record Complete Daily Results
@@ -345,7 +342,7 @@ def run_campaign(case, mode="primary"):
 
             "origin": inputs["origin"],
             "target": inputs["target"],
-            "end_location": current_location,
+            "end_location": inputs["target"] if reachable else 0,
 
             "status": (
                 "completed"
