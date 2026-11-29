@@ -1,28 +1,31 @@
-# LIFELINE submission checks
+# LIFELINE submission handoff
+
+The submission branch is [main](https://github.com/Asjad-Naqvi/ALgo-Project/tree/main). It contains the integrated work and final evidence from all three team members. The academic report is [report.pdf](report.pdf).
 
 ## Reproduce from a clean checkout
 
-Run these commands from the repository root with Python 3.8 or newer. Place the course's `master_release_v1` CSVs in `archive/`, with `cases.csv` directly in that directory. Verify them against the course's `CHECKSUMS.txt` first. See [release details](data/MASTER_DATA.md).
+Extract the course release into `archive/` with `cases.csv` directly inside it. The master CSVs are supplied by the course and stay outside the submission archive. The published release version and digest are in [the data guide](data/MASTER_DATA.md) and the [proposal changes](PROPOSAL_CHANGES.md).
 
 ```bash
-python -m pip install openpyxl
-python -m unittest discover -s tests
-python -m src archive 1-01 --mode both
+python3 -m pip install openpyxl
+(cd archive && sha256sum -c CHECKSUMS.txt)
+python3 -m unittest discover -s tests
+python3 -m src archive 1-01 --mode both
+python3 -m reporting.campaign_evidence archive --output /tmp/lifeline-campaign.csv
+cmp results/analysis/campaign.csv /tmp/lifeline-campaign.csv
 ```
 
-Seed 1 sample IDs for a smoke check across tiers are `1-01`, `1-08`, `1-21`, `1-41` and `1-47`. Each run should show seven days in each mode, HQ as the starting point, and no truck load on Day 7. Compare equal route and cable costs across modes for each day.
+The checked campaign covers `1-01`, `1-08`, `1-21`, `1-41` and `1-47`. Verify seven days in both modes, HQ starts, route and cable objective agreement, and no load on Day 7. For the demo, run `python3 -m src archive 1-47 --mode both`. Day 5 shows the inventory trap and Day 7 shows the evacuation rule. The [final charts and statistics](results/analysis) can be regenerated with the [reporting instructions](reporting/README.md).
 
 ## Package the checked commit
 
-Use the roll numbers and Section B listed in `members.txt`. The proposal lists Section A, so confirm the labels against course records before submission.
+The ZIP name follows `members.txt`, which lists Section B. The Iteration 1 proposal lists Section A, so use the course roster to confirm the section before uploading.
 
 ```bash
-git archive --format=zip --prefix=23I-2648-B_23I-2521-B_23I-6050-B/ --output=23I-2648-B_23I-2521-B_23I-6050-B.zip HEAD
-python -m zipfile -t 23I-2648-B_23I-2521-B_23I-6050-B.zip
+git archive --format=zip --prefix=23I-2648-B_23I-2521-B_23I-6050-B/ --output=../23I-2648-B_23I-2521-B_23I-6050-B.zip main
+python3 -m zipfile -t ../23I-2648-B_23I-2521-B_23I-6050-B.zip
 ```
 
-Run this from a directory where the output filename is free, or choose an output path in a separate folder. The archive contains files tracked in the chosen commit. Keep the course CSV release available locally for reproduction and record its version and checksum in the submission.
+The ZIP includes the report, proposal, proposal-change note, source, tests, prediction log, consolidated official measurements, charts and campaign evidence. The C/D/E timing series use two master prefixes. The A/B/F series use one Tier L master case. See the data section of the report for these sampling limits.
 
-Before uploading, verify that the ZIP includes the final report, proposal-change notes, consolidated official experiment results and plots, and final campaign evidence. At the current checkpoint, the A/B/F timing results on `main` are synthetic pilots. The final report and official A/B/F timing results were unavailable. Sameer's newer official C/D/E evidence is on the team's separate branch.
-
-GitHub currently lists the repository as public. The brief requires a private repository named using the roll-number pattern and course staff collaborator access. Confirm the course staff accounts and repository settings before submitting the link.
+The existing team GitHub repository is publicly readable. The course requires a private repository with the roll-number name and staff collaborator access. Those repository settings need to be confirmed by the repository owner before classroom submission.

@@ -51,13 +51,15 @@ def _load(selected):
     )
 
 
-def optimal_load(rows: Iterable[Mapping[str, int]], capacity: int) -> Load:
+def optimal_load(rows: Iterable[Mapping[str, int]], capacity: int, *, count=None) -> Load:
     """Solve 0/1 knapsack in O(n log n + nW) time with traceback.
 
     On equal value prefer omitting the largest ID at which the loads differ.
     """
     crates = _prepare(rows, capacity)
     capacity = min(capacity, sum(crate.weight for crate in crates))
+    if count is not None:
+        count["capacity_cells"] = sum(max(0, capacity - crate.weight + 1) for crate in crates)
     values = [0] * (capacity + 1)
     decisions = []
     for crate in crates:
@@ -85,9 +87,11 @@ def _compare_ratio(left, right):
     return left.crate_id - right.crate_id
 
 
-def greedy_load(rows: Iterable[Mapping[str, int]], capacity: int) -> Load:
+def greedy_load(rows: Iterable[Mapping[str, int]], capacity: int, *, count=None) -> Load:
     """Try crates in descending exact value-to-weight ratio order."""
     crates = _prepare(rows, capacity)
+    if count is not None:
+        count["items_examined"] = len(crates)
     selected = []
     for crate in sorted(crates, key=cmp_to_key(_compare_ratio)):
         if crate.weight <= capacity:

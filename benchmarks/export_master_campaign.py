@@ -61,7 +61,7 @@ def export_campaign(archive, output, case_ids):
                     f"Cable cost disagreement: {case_id}, day {p['day']}"
                 )
 
-            if p["hq_reachable_ids"] != b["hq_reachable_ids"]:
+            if p["reachable_ids"] != b["reachable_ids"]:
                 raise AssertionError(
                     f"HQ reachability disagreement: {case_id}"
                 )
@@ -74,7 +74,7 @@ def export_campaign(archive, output, case_ids):
                 day = result["day"]
 
                 inputs = prepare_day(
-                    case, day, origin=result["origin"]
+                    case, day, origin=0
                 )
 
                 alarms = result["alarm_dispatch"]
@@ -128,7 +128,7 @@ def export_campaign(archive, output, case_ids):
                         result["closed_road_nos"]
                     ),
                     "hq_reachable_ids": json.dumps(
-                        result["hq_reachable_ids"]
+                        result["reachable_ids"]
                     ),
                     "cable_road_ids": json.dumps(
                         result["cable_road_ids"]
@@ -139,7 +139,7 @@ def export_campaign(archive, output, case_ids):
             print(f"{case_id} / {mode}: 7 days verified")
 
     with output.open("w", newline="", encoding="utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames=FIELDS)
+        writer = csv.DictWriter(file, fieldnames=FIELDS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 

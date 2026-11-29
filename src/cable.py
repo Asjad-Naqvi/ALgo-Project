@@ -35,7 +35,7 @@ def _kruskal(edges, locations):
         yield cost, road_id
 
 
-def _prim(edges, source):
+def _prim(edges, source, count=None):
     graph = defaultdict(list)
     for cost, road_id, u, v in edges:
         graph[u].append((cost, road_id, v))
@@ -45,6 +45,8 @@ def _prim(edges, source):
     heapify(queue)
     while queue:
         cost, road_id, node = heappop(queue)
+        if count is not None:
+            count["heap_pops"] += 1
         if node in visited:
             continue
         visited.add(node)
@@ -54,7 +56,7 @@ def _prim(edges, source):
                 heappush(queue, edge)
 
 
-def plan_cable(open_roads, reachable_ids, source=0, *, baseline=False):
+def plan_cable(open_roads, reachable_ids, source=0, *, baseline=False, count=None):
     """Span the supplied HQ component using Kruskal or the Prim baseline."""
     locations = set(reachable_ids)
     if source not in locations:
@@ -72,7 +74,9 @@ def plan_cable(open_roads, reachable_ids, source=0, *, baseline=False):
         if u in locations and v in locations:
             edges.append((cost, road_id, u, v))
 
-    chosen = list(_prim(edges, source) if baseline else _kruskal(edges, locations))
+    if count is not None:
+        count["heap_pops" if baseline else "edges_examined"] = 0 if baseline else len(edges)
+    chosen = list(_prim(edges, source, count) if baseline else _kruskal(edges, locations))
     if len(chosen) != len(locations) - 1:
         raise ValueError("open roads do not connect all supplied locations")
     return CablePlan(tuple(sorted(road_id for _, road_id in chosen)),
